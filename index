@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paly Class of '96 — 30th Reunion</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    height: -webkit-fill-available;
+  }
+
+  :root {
+    --green: #1a6b4a;
+    --green-light: #e8f5ef;
+    --green-mid: #2d8f63;
+    --gold: #c9972b;
+    --gold-light: #fdf5e6;
+    --text: #1a1a1a;
+    --muted: #666;
+    --border: #ddd;
+    --bg: #faf9f6;
+    --white: #ffffff;
+    --radius: 12px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--green);
+    color: white;
+    padding: 64px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 80px
+    );
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #a8d8bb;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .event-cards {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .event-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: left;
+    min-width: 200px;
+  }
+  .event-card-day {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a8d8bb;
+    margin-bottom: 4px;
+  }
+  .event-card-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: white;
+  }
+  .event-card-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 2px;
+  }
+
+  /* Form container */
+  .form-wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 24px 120px;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--green);
+    margin: 36px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--green-light);
+  }
+  .section-heading:first-child { margin-top: 0; }
+
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .field label .opt-tag {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .field input[type="text"],
+  .field input[type="email"],
+  .field input[type="number"],
+  .field textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: max(14px, 16px);
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    transition: border-color 0.15s;
+    -webkit-appearance: none;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--green-mid);
+    box-shadow: 0 0 0 3px rgba(45,143,99,0.1);
+  }
+  .field textarea { resize: vertical; min-height: 80px; }
+
+  .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .radio-group, .check-group { display: flex; flex-direction: column; gap: 8px; }
+  .radio-opt, .check-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .radio-opt input, .check-opt input {
+    margin-top: 2px;
+    accent-color: var(--green);
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .radio-opt .desc, .check-opt .desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .field-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+
+  /* Ticket info box */
+  .ticket-box {
+    background: var(--green-light);
+    border: 1px solid #b8dfc8;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .ticket-box-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+  .ticket-box-desc {
+    font-size: 13px;
+    color: #2d6648;
+    line-height: 1.5;
+  }
+
+  /* Donation sub-field */
+  .sub-field {
+    margin-top: 10px;
+    margin-left: 26px;
+    padding: 12px 14px;
+    background: var(--gold-light);
+    border: 1px solid #e8d5a3;
+    border-radius: 8px;
+  }
+  .sub-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: #7a5a10;
+    margin-bottom: 6px;
+  }
+  .sub-field input {
+    width: 140px;
+    border: 1px solid #d4b870;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: max(14px, 16px);
+    font-family: 'DM Sans', sans-serif;
+    background: white;
+    color: var(--text);
+  }
+  .sub-field input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,151,43,0.15);
+  }
+
+  /* Supplies sub-field */
+  .supplies-field {
+    margin-top: 10px;
+    margin-left: 26px;
+  }
+  .supplies-field textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: max(13px, 16px);
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    min-height: 70px;
+    resize: vertical;
+  }
+  .supplies-field textarea:focus {
+    outline: none;
+    border-color: var(--green-mid);
+    box-shadow: 0 0 0 3px rgba(45,143,99,0.1);
+  }
+
+  /* Payment summary */
+  .payment-summary {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 24px;
+  }
+  .payment-summary-header {
+    background: var(--green);
+    color: white;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .payment-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid #f0f0f0;
+    color: var(--text);
+  }
+  .payment-line.total {
+    font-weight: 500;
+    font-size: 16px;
+    border-bottom: none;
+    padding: 12px 16px;
+  }
+  .payment-line .amt { color: var(--green); font-weight: 500; }
+  .payment-line.total .amt { font-size: 20px; }
+
+  .venmo-btn {
+    display: block;
+    width: 100%;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: background 0.15s, transform 0.1s;
+    text-align: center;
+    text-decoration: none;
+  }
+  .venmo-btn:hover { background: #155a3c; }
+  .venmo-btn:active { transform: scale(0.98); }
+  .venmo-note {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* Submit */
+  .submit-section { margin-top: 36px; }
+  .submit-btn {
+    width: 100%;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { background: #155a
